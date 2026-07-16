@@ -70,6 +70,10 @@ final class ModelFactory implements ModelFactoryInterface
 
             $pk = $persist ? $model->getPrimaryKeyValue() : $i;
 
+            if (null === $pk) {
+                throw new \RuntimeException('Persisted model has no primary key value');
+            }
+
             $models[$pk] = $model;
         }
 
